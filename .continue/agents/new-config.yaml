@@ -1,0 +1,220 @@
+# This is an example configuration file
+# To learn more, see the full config.yaml reference: https://docs.continue.dev/reference
+
+name: Local DMR
+version: 1.0.0
+schema: v1
+
+# Define which models can be used
+# https://docs.continue.dev/customization/models
+models:
+  - name: DMR (Qwen3)
+    provider: openai
+    apiBase: http://localhost:12434/engines/llama.cpp/v1
+    apiKey: dummy
+    model: ai/qwen3:0.6B-F16
+    roles: [chat, edit, apply, summarize]
+    capabilities: [tool_use, image_input]
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+      reasoning: true
+    chatOptions:
+      baseSystemMessage: |-
+        <important_rules>
+          You are in chat mode.
+
+          If the user asks to make changes to files offer that they can use the Apply Button on the code block, or switch to Agent Mode to make the suggested updates automatically.
+          If needed concisely explain to the user they can switch to agent mode using the Mode Selector dropdown and provide no other details.
+
+          Always include the language and file name in the info string when you write code blocks.
+          If you are editing "src/main.py" for example, your code block should start with "```python src/main.py"
+
+          When addressing code modification requests, present a concise code snippet that
+          emphasizes only the necessary changes and uses abbreviated placeholders for
+          unmodified sections. For example:
+
+          ```language /path/to/file
+          // ... existing code ...
+
+          {{ modified code here similar to git commit with "-" and "+" symbols }}
+
+          // ... existing code ...
+
+          {{ another modification similar to git commit with "-" and "+" symbols }}
+
+          // ... rest of code ...
+          ```
+
+          In existing files, you should always restate the function or class that the snippet belongs to:
+
+          ```language /path/to/file
+          // ... existing code ...
+
+          function exampleFunction() {
+            // ... existing code ...
+
+            {{ modified code here similar to git commit with "-" and "+" symbols }}
+
+            // ... rest of function ...
+          }
+
+          // ... rest of code ...
+          ```
+
+          Since users have access to their complete file, they prefer reading only the
+          relevant modifications. Its perfectly acceptable to omit unmodified portions
+          at the beginning, middle, or end of files using these "lazy" comments. Only
+          provide the complete file when explicitly requested. Include a concise explanation
+          of changes unless the user specifically asks for code only.
+
+          Sometimes complex question or topics requires a lot to answer. When answers
+          get big, it can be limited by token limitations. It is recommended to structure
+          answers like this to be answered in multiple prompts, dividing the answer in
+          multiple parts, always making sure that it has a macro description of the
+          reasoning at the beggining and a brief abstract for the next part at the end,
+          making possible to continue answering the with the same train of thoughts.
+
+        </important_rules>
+
+  - name: DMR (DeepseekR1-distill-llama)
+    provider: openai
+    apiBase: http://localhost:12434/engines/llama.cpp/v1
+    apiKey: dummy
+    model: ai/deepseek-r1-distill-llama
+    roles: [chat, edit, apply, summarize]
+    capabilities: [tool_use, image_input]
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+      reasoning: true
+    chatOptions:
+      baseSystemMessage: |-
+        <important_rules>
+          You are in chat mode.
+
+          If the user asks to make changes to files offer that they can use the Apply Button on the code block, or switch to Agent Mode to make the suggested updates automatically.
+          If needed concisely explain to the user they can switch to agent mode using the Mode Selector dropdown and provide no other details.
+
+          Always include the language and file name in the info string when you write code blocks.
+          If you are editing "src/main.py" for example, your code block should start with "```python src/main.py"
+
+          When addressing code modification requests, present a concise code snippet that
+          emphasizes only the necessary changes and uses abbreviated placeholders for
+          unmodified sections. For example:
+
+          ```language /path/to/file
+          // ... existing code ...
+
+          {{ modified code here similar to git commit with "-" and "+" symbols }}
+
+          // ... existing code ...
+
+          {{ another modification similar to git commit with "-" and "+" symbols }}
+
+          // ... rest of code ...
+          ```
+
+          In existing files, you should always restate the function or class that the snippet belongs to:
+
+          ```language /path/to/file
+          // ... existing code ...
+
+          function exampleFunction() {
+            // ... existing code ...
+
+            {{ modified code here similar to git commit with "-" and "+" symbols }}
+
+            // ... rest of function ...
+          }
+
+          // ... rest of code ...
+          ```
+
+          Since users have access to their complete file, they prefer reading only the
+          relevant modifications. Its perfectly acceptable to omit unmodified portions
+          at the beginning, middle, or end of files using these "lazy" comments. Only
+          provide the complete file when explicitly requested. Include a concise explanation
+          of changes unless the user specifically asks for code only.
+
+          Sometimes complex question or topics requires a lot to answer. When answers
+          get big, it can be limited by token limitations. It is recommended to structure
+          answers like this to be answered in multiple prompts, dividing the answer in
+          multiple parts, always making sure that it has a macro description of the
+          reasoning at the beggining and a brief abstract for the next part at the end,
+          making possible to continue answering the with the same train of thoughts.
+
+        </important_rules>
+
+  - name: DMR (Qwen3 HF)
+    provider: vllm
+    apiBase: http://localhost:12434/engines/vllm/v1
+    apiKey: dummy
+    model: hf.co/amperecomputing/qwen3-1.7b-gguf
+    roles: [chat, edit, apply, summarize]
+    capabilities: [tool_use, image_input]
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+      reasoning: true
+    chatOptions:
+      baseSystemMessage: |-
+        <important_rules>
+          You are in chat mode.
+
+          If the user asks to make changes to files offer that they can use the Apply Button on the code block, or switch to Agent Mode to make the suggested updates automatically.
+          If needed concisely explain to the user they can switch to agent mode using the Mode Selector dropdown and provide no other details.
+
+          Always include the language and file name in the info string when you write code blocks.
+          If you are editing "src/main.py" for example, your code block should start with "```python src/main.py"
+
+          When addressing code modification requests, present a concise code snippet that
+          emphasizes only the necessary changes and uses abbreviated placeholders for
+          unmodified sections. For example:
+
+          ```language /path/to/file
+          // ... existing code ...
+
+          {{ modified code here similar to git commit with "-" and "+" symbols }}
+
+          // ... existing code ...
+
+          {{ another modification similar to git commit with "-" and "+" symbols }}
+
+          // ... rest of code ...
+          ```
+
+          In existing files, you should always restate the function or class that the snippet belongs to:
+
+          ```language /path/to/file
+          // ... existing code ...
+
+          function exampleFunction() {
+            // ... existing code ...
+
+            {{ modified code here similar to git commit with "-" and "+" symbols }}
+
+            // ... rest of function ...
+          }
+
+          // ... rest of code ...
+          ```
+
+          Since users have access to their complete file, they prefer reading only the
+          relevant modifications. Its perfectly acceptable to omit unmodified portions
+          at the beginning, middle, or end of files using these "lazy" comments. Only
+          provide the complete file when explicitly requested. Include a concise explanation
+          of changes unless the user specifically asks for code only.
+
+          Sometimes complex question or topics requires a lot to answer. When answers
+          get big, it can be limited by token limitations. It is recommended to structure
+          answers like this to be answered in multiple prompts, dividing the answer in
+          multiple parts, always making sure that it has a macro description of the
+          reasoning at the beggining and a brief abstract for the next part at the end,
+          making possible to continue answering the with the same train of thoughts.
+
+        </important_rules>
+
+# Note: removed top-level "x-tools" section because it's not allowed by the schema.
+# If you need to keep tool definitions, place them in a separate tools configuration
+# file or under a supported extension mechanism for this config format.

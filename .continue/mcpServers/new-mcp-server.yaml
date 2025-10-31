@@ -1,0 +1,10 @@
+name: Web Tools (MCP)
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: web-tools
+    # Ajuste para Node ou Python conforme sua escolha
+    command: /c/Git/NIE/DMR_Test/.venv/Scripts/python.exe
+    args:
+      - -u
+      - /c/Git/NIE/DMR_Test/mcp/web_tools_server.py

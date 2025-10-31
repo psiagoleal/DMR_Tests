@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "web-tools": {
+      "command": "c:/Git/NIE/DMR_Test/.venv/Scripts/python.exe",
+      "args": [
+        "-u",
+        "c:/Git/NIE/DMR_Test/mcp/web_tools_server.py"
+      ]
+    }
+  }
+}
